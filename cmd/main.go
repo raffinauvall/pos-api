@@ -25,6 +25,7 @@ func main() {
 
 	r := gin.Default()
 	routes.RegisterProductRoutes(r, db)
+	routes.RegisterCategoryRoutes(r, db)
 
 	r.GET("/", func(c *gin.Context) {
 		c.JSON(200, gin.H{
