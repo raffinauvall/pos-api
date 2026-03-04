@@ -14,4 +14,8 @@ func RegisterProductRoutes(r *gin.Engine, db *gorm.DB) {
 	productHandler := &product.Handler{Service: productService}
 
 	r.POST("/products", productHandler.Create)
+	r.GET("/products", productHandler.GetAll)
+	r.GET("/products/:id", productHandler.GetByID)
+	r.PUT("/products/:id", productHandler.Update)
+	r.DELETE("/products/:id", productHandler.Create)
 }
